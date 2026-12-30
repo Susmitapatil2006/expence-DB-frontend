@@ -23,7 +23,7 @@ function TransactionForm({ onTransactionAdded }) {
 
         try {
             const response = await axios.post(
-                "http://localhost:5000/transaction/create",
+                "https://expencedb-back-end.vercel.app/transaction/create",
                 {
                     ...formData,
                     amount: Number(formData.amount),
