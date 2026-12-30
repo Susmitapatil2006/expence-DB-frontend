@@ -26,7 +26,7 @@ export default function TransactionList({
             setLoading(true);
 
             const response = await axios.get(
-                "http://expencedb-back-end.vercel.app/transaction/get"
+                "https://expencedb-back-end.vercel.app/transaction/get"
             );
 
             if (response.data.status) {
@@ -77,7 +77,7 @@ export default function TransactionList({
 
         try {
             const response = await axios.put(
-                `http://expencedb-back-end.vercel.app/transaction/update/${editingId}`,
+                `https://expencedb-back-end.vercel.app/transaction/update/${editingId}`,
                 {
                     ...editData,
                     amount: Number(editData.amount)
@@ -113,7 +113,7 @@ export default function TransactionList({
 
         try {
             const response = await axios.delete(
-                `http://expencedb-back-end.vercel.app/transaction/delete/${id}`
+                `https://expencedb-back-end.vercel.app/transaction/delete/${id}`
             );
 
             if (response.data.status) {
