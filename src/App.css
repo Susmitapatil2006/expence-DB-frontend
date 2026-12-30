@@ -1,0 +1,593 @@
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eee, #ddd);
+}
+
+.container {
+    width: 75%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 3% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1em;
+}
+
+.container h1 {
+    font-size: 2em;
+    color: black;
+}
+
+/* Transaction Form */
+
+.trans-form {
+    width: 100%;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.24);
+}
+
+.trans-form h2 {
+    font-size: 1.07em;
+    margin-bottom: 20px;
+    color: black;
+}
+
+.trans-form .grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.trans-form .grid-container input,
+.trans-form .grid-container select {
+    width: 100%;
+    padding: 10px;
+    font-size: small;
+    outline: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.trans-form .grid-container button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: black;
+    color: white;
+    font-weight: 510;
+    cursor: pointer;
+    transition: all ease-in 0.2s;
+}
+
+.trans-form .grid-container button:hover {
+    background: #444;
+}
+
+/* Table Container */
+
+.table-container {
+    width: 100%;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.24);
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-container table thead {
+    background: #eee;
+}
+
+.table-container table th {
+    padding: 10px;
+    text-align: center;
+}
+
+.table-container table td {
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+/* Filter */
+
+.table-container .filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.table-container .filter h2 {
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.table-container .filter select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    font-size: small;
+}
+
+/* Action Buttons */
+
+.action-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-btns button {
+    padding: 6px 12px;
+    border: none;
+    font-size: small;
+    cursor: pointer;
+    color: black;
+    border-radius: 4px;
+    background: salmon;
+}
+
+.action-btns button:hover {
+    background: #fa8072;
+}
+
+/* Income and Expense Badge */
+
+.income-badge {
+    padding: 4px 10px;
+    background: lightgreen;
+    border-radius: 4px;
+    color: black;
+}
+
+.expense-badge {
+    padding: 4px 10px;
+    background: salmon;
+    border-radius: 4px;
+    color: black;
+}
+
+/* Amount Colors */
+
+.income-amount {
+    color: darkgreen;
+    font-weight: 600;
+}
+
+.expense-amount {
+    color: firebrick;
+    font-weight: 600;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    .trans-form .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .trans-form .grid-container {
+        grid-template-columns: 1fr;
+    }
+}
+.action-btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-btns button {
+    padding: 6px 12px;
+    border: none;
+    font-size: small;
+    font-weight: 510;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.action-btns button:first-child {
+    background: lightgreen;
+}
+
+.action-btns button:last-child {
+    background: salmon;
+}
+/* Edit Transaction Form */
+.edit-form {
+    width: 100%;
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+    border: 1px solid #ddd;
+}
+
+.edit-form h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #222;
+}
+
+.edit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.edit-grid input,
+.edit-grid select {
+    width: 100%;
+    padding: 11px;
+    font-size: 14px;
+    outline: none;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.edit-grid input:focus,
+.edit-grid select:focus {
+    border-color: blue;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.edit-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-btn {
+    background: blue;
+    color: white;
+}
+
+.save-btn:hover {
+    background: darkblue;
+}
+
+.cancel-btn {
+    background: #ddd;
+    color: #222;
+}
+
+.cancel-btn:hover {
+    background: #bbb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .edit-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .edit-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #eeeeee;
+    color: #222;
+}
+
+.app-container {
+    width: 90%;
+    max-width: 960px;
+    margin: 45px auto;
+}
+
+.main-heading {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 18px;
+}
+
+/* DASHBOARD */
+
+.dashboard-container {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.dashboard-container h2 {
+    color: #d43b24;
+    font-size: 24px;
+    margin: 0 0 20px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.dashboard-card {
+    padding: 15px;
+    border-radius: 9px;
+    color: white;
+    min-height: 78px;
+}
+
+.dashboard-card p {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.dashboard-card h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.expense-card {
+    background: linear-gradient(110deg, #fa8d80, #f18b82);
+}
+
+.income-card {
+    background: linear-gradient(110deg, #008b19, #71c878);
+}
+
+.balance-card {
+    background: linear-gradient(110deg, #94269a, #d68acb);
+}
+
+/* ADD TRANSACTION SECTION */
+
+.form-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.form-section h2,
+.form-section h3 {
+    margin-top: 0;
+}
+
+/* TRANSACTION LIST */
+
+.table-container {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter h2 {
+    margin: 0 0 7px;
+    font-size: 20px;
+}
+
+.filter p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.filter select {
+    padding: 10px;
+    min-width: 130px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+}
+
+/* TABLE */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-responsive table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    min-width: 700px;
+}
+
+.table-responsive th {
+    background: #eeeeee;
+    padding: 12px 10px;
+    font-size: 15px;
+}
+
+.table-responsive td {
+    padding: 10px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+}
+
+.income-badge,
+.expense-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 5px;
+    color: white;
+    text-transform: capitalize;
+}
+
+.income-badge {
+    background: #80d98c;
+    color: #155b20;
+}
+
+.expense-badge {
+    background: #f58b80;
+}
+
+.income-amount {
+    color: #087b27;
+    font-weight: 600;
+}
+
+.expense-amount {
+    color: #c52e20;
+    font-weight: 600;
+}
+
+/* ACTION BUTTONS */
+
+.action-btns {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.edit-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn {
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.edit-btn {
+    background: #80d98c;
+    color: #155b20;
+}
+
+.delete-btn {
+    background: #f58b80;
+}
+
+.save-btn {
+    background: #087bda;
+}
+
+.cancel-btn {
+    background: #777;
+}
+
+.edit-btn:hover,
+.delete-btn:hover,
+.save-btn:hover,
+.cancel-btn:hover {
+    opacity: 0.85;
+}
+
+/* EDIT FORM */
+
+.edit-form {
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+.edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.edit-grid input,
+.edit-grid select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .app-container {
+        width: 95%;
+        margin: 25px auto;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .main-heading {
+        font-size: 26px;
+    }
+
+    .filter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .edit-grid {
+        grid-template-columns: 1fr;
+    }
+}
